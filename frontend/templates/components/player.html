@@ -1,0 +1,38 @@
+            <article class="rr-player" aria-label="Reproductor de video Releva">
+              <div class="rr-screen-casing">
+                <div class="rr-screen-top"><span></span><span class="rr-led" aria-hidden="true"></span></div>
+                <div class="rr-video-glass">
+                  <video id="relevaVideo" playsinline preload="metadata" aria-label="Video de Releva Records"></video>
+                  <div class="rr-standby" id="videoEmpty">
+                    <span>RELEVA TV</span>
+                    <div class="rr-test-pattern" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                    <strong>Señal en espera</strong>
+                    <small>Sintoniza aquí, espera el próximo video.</small>
+                  </div>
+                  <div class="rr-glass-reflection" aria-hidden="true"></div>
+                </div>
+                <div class="rr-transport">
+                  <div class="rr-video-status" role="status"><span id="videoState">STANDBY</span><span id="videoTime">00:00 / 00:00</span></div>
+                  <input class="rr-seek" id="videoSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posición del video" disabled>
+                </div>
+              </div>
+              <footer class="rr-car-footer" aria-label="Controles integrados en la parrilla">
+                <svg class="rr-car-fascia" viewBox="25 445 950 225" role="img" aria-label="Parrilla cromada Releva, base del reproductor">
+                  <image href="assets/images/car-player.webp" x="0" y="0" width="1000" height="1000"></image>
+                </svg>
+                <button class="rr-car-button rr-car-button--play" id="carPlay" type="button" aria-label="Reproducir video" aria-pressed="false">
+                  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+                </button>
+                <button class="rr-car-button rr-car-button--pause" id="carPause" type="button" aria-label="Pausar video" aria-pressed="false">
+                  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg></span>
+                </button>
+                <div class="rr-volume">
+                  <label class="rr-volume-knob" for="carVolume">
+                    <span class="rr-knob-face" aria-hidden="true"><i></i></span>
+                    <input id="carVolume" type="range" min="0" max="100" value="80" step="1" aria-label="Volumen" aria-valuetext="80 por ciento">
+                  </label>
+                  <output id="volumeReadout" for="carVolume">VOL 80</output>
+                </div>
+              </footer>
+              <p class="rr-player-caption"><span></span><span>ESTÉREO · VOLUMEN</span></p>
+            </article>

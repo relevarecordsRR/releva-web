@@ -1,0 +1,51 @@
+<div class="stage-wrap" id="inicio">
+  <div class="stage" id="stage">
+    <div class="surface-photo" aria-hidden="true"></div>
+    <div class="surface-vignette" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="ambient-glow glow-cyan" id="glowCyan"></div>
+    <div class="ambient-glow glow-magenta" id="glowMagenta"></div>
+
+    <div class="releva-mark" aria-label="Releva Records">
+      <img class="releva-corner" src="assets/images/releva-corner.webp" alt="">
+      <div class="releva-logo-crop">
+        <img class="releva-logo" id="relevaLogo" src="assets/images/releva-logo.webp" alt="">
+      </div>
+    </div>
+
+    <div class="device-pose">
+      <div class="device-shadow" aria-hidden="true"></div>
+      <div class="monitor vita-shell">
+      <img class="vita-frame" id="vitaFrame" src="assets/images/psp-frame.webp" alt="" aria-hidden="true" fetchpriority="high">
+
+      <div class="ipod-wrap" id="ipodWrap" style="--ipod-art:url('assets/images/ipod-napkin.webp')" aria-hidden="true"><div class="ipod-art"></div></div>
+
+      <div class="ipod-contact-shadow" aria-hidden="true"></div>
+
+      <div class="screen-frame vita-screen" id="screenFrame">
+        <canvas id="gl-canvas"></canvas>
+        <div class="scanlines"></div>
+        <div class="glass-glare"></div>
+        <div class="screen-vignette"></div>
+
+        <div class="onscreen-hud">
+          <span id="hudLabel">00%</span>
+          <div class="bar"><div class="bar-fill" id="hudFill"></div></div>
+        </div>
+
+        <div class="onscreen-caption">
+          <span id="cap0" class="show">En cinco</span>
+          <span id="cap1">Cuatro</span>
+          <span id="cap2">Tres</span>
+          <span id="cap3">Dos</span>
+          <span id="cap4">Uno</span>
+          <span id="cap5">¡RELEVA!.com</span>
+        </div>
+
+        <button class="sound-btn vita-audio" id="soundToggle" type="button" aria-pressed="false" aria-label="Activar audio ambiental">audio</button>
+      </div>
+      </div>
+    </div>
+    <div class="scroll-hint" id="scrollHint">scroll para revelar</div>
+  </div>
+</div>

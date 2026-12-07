@@ -1,0 +1,26 @@
+            <aside class="rr-comments" aria-labelledby="commentsTitle">
+              <div class="rr-assple-phone">
+                <img class="rr-assple-frame" src="assets/images/assple-phone.webp" alt="" width="830" height="979">
+                <div class="rr-assple-display">
+                  <header class="rr-chat-title">
+                    <h3 id="commentsTitle">COMENTARIOS</h3>
+                    <span id="commentsCount">00 MENSAJES</span>
+                  </header>
+                  <div class="rr-chat-list" id="commentsList" role="log" aria-label="Comentarios" aria-live="polite" tabindex="0">
+                    <div class="comments-empty">Todavía no hay mensajes. Abre la conversación.</div>
+                  </div>
+                </div>
+              </div>
+              <form class="rr-comment-form" id="commentForm" aria-label="Escribir un comentario">
+                <label class="rr-sr-only" for="commentName">Tu nombre</label>
+                <input id="commentName" name="name" type="text" maxlength="32" placeholder="Tu nombre / alias" autocomplete="nickname" required>
+                <label class="rr-sr-only" for="commentText">Tu comentario</label>
+                <textarea id="commentText" name="comment" maxlength="280" minlength="2" placeholder="Escribe algo para Releva…" required></textarea>
+                <input class="rr-form-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="No completar">
+                <div class="rr-comment-actions">
+                  <span id="commentLength" aria-live="off">0 / 280</span>
+                  <button class="rr-comment-send" type="submit">Enviar</button>
+                </div>
+                <p class="rr-comment-feedback" id="commentFeedback" role="status"></p>
+              </form>
+            </aside>

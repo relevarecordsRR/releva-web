@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Publicar capítulo · Releva Records</title>
+  <link rel="stylesheet" href="../assets/css/episode-admin.css">
+  <script type="module" src="../assets/js/features/episodes/ui/admin.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="../">Releva Records</a>
+    <button id="signOut" type="button" hidden>Cerrar sesión</button>
+  </header>
+  <main>
+    <h1>Publicar capítulo</h1>
+    <p id="panelStatus" role="status">Abriendo panel…</p>
+    <form id="signIn" method="post" hidden>
+      <label>Correo
+        <input name="email" type="email" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Iniciar sesión</button>
+    </form>
+    <form id="episodeForm" method="post" hidden>
+      <label>Serie
+        <input name="series" type="text" maxlength="120" required>
+      </label>
+      <div class="chapter-fields">
+        <label>Número
+          <input name="number" type="number" min="1" max="9999" step="1" required>
+        </label>
+        <label>Nombre del capítulo
+          <input name="title" type="text" maxlength="160" required>
+        </label>
+      </div>
+      <label>Video MP4
+        <input name="video" type="file" accept=".mp4,video/mp4" required>
+      </label>
+      <progress id="uploadProgress" aria-label="Progreso de subida" max="100" value="0" hidden></progress>
+      <button type="submit">Subir y publicar</button>
+    </form>
+  </main>
+</body>
+</html>
