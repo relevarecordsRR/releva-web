@@ -252,6 +252,18 @@
   .rr-profile-grid { gap: 22px; }
   .rr-section-tab h2 { font-size: 25px; }
 }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .rr-hub { padding: 1.25rem var(--landscape-gutter) 0; }
+  .rr-hub :where(section[id], article[id]) { scroll-margin-top: min(27dvh, calc(var(--mobile-belt-height) + 3rem)); }
+  .rr-masthead { padding-bottom: 1rem; }
+  .rr-wordmark h2 { font-size: clamp(2.5rem, 12dvh, 3.5rem); }
+  .rr-signature { font-size: clamp(1.5rem, 7dvh, 2rem); }
+  .rr-console-body { padding: 0.75rem clamp(0.5rem, 2vw, 1rem) 0; }
+  .rr-media-grid { gap: 0.75rem; align-items: start; }
+}
+@media (min-width: 48rem) and (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .rr-media-grid { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+}
 @media (prefers-reduced-motion: reduce) {
   .rr-hub *, .rr-hub *::before, .rr-hub *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

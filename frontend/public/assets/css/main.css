@@ -174,6 +174,7 @@
     box-shadow:0 1px 5px rgba(220,0,27,0.28);
     opacity:0.72;
   }
+  .keyboard-texture-trim{ display:none; }
   .keyboard-grid{
     position:absolute;
     inset:19px 26px 0;
@@ -1366,7 +1367,7 @@
     font-family:'Inter', Arial, Helvetica, sans-serif; letter-spacing:0.1em;
   }
 
-  @media (max-width:640px){
+  @media (max-width:640px), (orientation:landscape) and (max-height:500px) and (pointer:coarse){
     body{ --mobile-belt-height:16.143vw; }
     .belt-header{
       left:50%;
@@ -1387,6 +1388,19 @@
       clip-path:none;
       box-shadow:inset 0 0.625rem 0.875rem #000c, inset 0 -0.375rem 0.5rem #000b,
         0 0.1875rem 0 #080507, 0 0.5rem 0.75rem #000a;
+    }
+    .keyboard-texture-trim{
+      position:absolute;
+      inset:0.25rem 1px auto;
+      z-index:1;
+      display:block;
+      height:clamp(1.625rem,6.75vw,2rem);
+      border-bottom:1px solid #a4474080;
+      background:
+        linear-gradient(180deg, #080305ae, transparent 47%, #0b04068c),
+        url("../images/nav-leopard-trim.jpg") center 43% / clamp(11rem,52vw,17rem) auto repeat-x;
+      box-shadow:inset 0 0.1875rem 0.375rem #0008, 0 0.1875rem 0.375rem #000a;
+      pointer-events:none;
     }
     .keyboard-grid{
       inset:1.125rem 0.375rem 0;
@@ -1507,6 +1521,100 @@
     }
     .skip-intro{ top:14px; right:14px; }
     .scroll-hint{ display:none; }
+  }
+
+  @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+    body{
+      --landscape-gutter:max(0.75rem,env(safe-area-inset-left),env(safe-area-inset-right));
+      --mobile-belt-height:max(2rem,5.57vw);
+      --landscape-nav-height:clamp(3.25rem,13dvh,3.75rem);
+    }
+    .skip-link{
+      position:fixed;
+      top:0;
+      left:var(--landscape-gutter);
+      z-index:51;
+      padding:0.5rem 0.75rem;
+      background:#180d10;
+      color:#fff;
+      transform:translateY(-100%);
+    }
+    .skip-link:focus{ transform:none; }
+    .belt-header{ width:110vw; }
+    .belt-buckle-button{
+      top:4px;
+      width:clamp(5.125rem,10.5vw,6.75rem);
+    }
+    .keyboard-drop{
+      width:min(calc(100% - 2 * var(--landscape-gutter)),44rem);
+      height:var(--landscape-nav-height);
+    }
+    .keyboard-texture-trim{ height:0.75rem; }
+    .keyboard-grid{
+      inset:0 0.625rem;
+      grid-template-columns:repeat(3,minmax(0,1fr)) clamp(6.25rem,16vw,8.125rem) repeat(3,minmax(0,1fr));
+      gap:clamp(0.25rem,1vw,0.625rem);
+    }
+    .keyboard-drop .d3warpper{ padding:0; }
+    .keyboard-drop .cover--badge{ height:2.75rem; }
+    .keyboard-drop .button--badge{
+      grid-template-rows:minmax(0,1fr);
+      height:2.875rem;
+    }
+    .keyboard-drop .button--artist-badge{ height:3rem; }
+    .keyboard-drop .nav-section-label{
+      min-height:1.625rem;
+      padding:0.1875rem 0.125rem 0.375rem;
+    }
+    .keyboard-drop .nav-section-label::before{ font-size:0.75rem; }
+    .keyboard-drop .nav-section-label::after{ font-size:0.6875rem; }
+    .pachuca-keychain-mount{
+      --keychain-size:clamp(4.75rem,12vw,6rem);
+      --keychain-drop:1.375rem;
+    }
+    .nav-curtain-toggle{
+      --mobile-menu-offset:clamp(6rem,18vw,10rem);
+      top:calc(var(--mobile-belt-height) - 0.25rem);
+    }
+    .skip-intro{
+      top:8px;
+      right:var(--landscape-gutter);
+    }
+    .stage{
+      --psp-top-room:calc(var(--mobile-belt-height) + var(--landscape-nav-height) + 1.75rem);
+      --psp-bottom-room:max(0.875rem,env(safe-area-inset-bottom));
+      min-height:100svh;
+      padding:var(--psp-top-room) var(--landscape-gutter) var(--psp-bottom-room);
+    }
+    .device-pose{
+      width:min(100%,calc((100svh - var(--psp-top-room) - var(--psp-bottom-room)) * 2.22));
+      min-width:min(100%,24rem);
+      transform:rotate(-1.2deg);
+    }
+    .psp-postcard{
+      left:calc(50% + min(36vw,18rem));
+      top:80%;
+      width:clamp(7rem,24vw,12.5rem);
+    }
+    .psp-music-toggle{
+      left:92%;
+      top:82%;
+      width:clamp(2.75rem,10%,3.75rem);
+    }
+    .psp-music-panel:popover-open{
+      --psp-music-width:min(26rem,calc(100% - 2 * var(--landscape-gutter)));
+      display:grid;
+      grid-template-rows:auto minmax(0,1fr) auto;
+      right:var(--landscape-gutter);
+      bottom:max(0.5rem,env(safe-area-inset-bottom));
+      max-height:calc(100dvh - max(0.5rem,env(safe-area-inset-top)) - max(0.5rem,env(safe-area-inset-bottom)));
+      overflow:hidden;
+    }
+    .psp-music-screen{
+      min-height:0;
+      overflow:auto;
+      overscroll-behavior:contain;
+    }
   }
 
   @media (prefers-reduced-motion:reduce){
