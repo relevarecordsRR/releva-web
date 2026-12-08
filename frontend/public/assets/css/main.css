@@ -585,9 +585,9 @@
   .psp-postcard{
     position:absolute; z-index:2;
     left:min(90%, calc(50% + min(44vw,580px) + 9.25rem));
-    top:clamp(31%, calc(31% + (100vw - 90rem) / 8), 38%);
-    display:block; width:min(33vw,33rem); height:auto;
-    transform:translate(-50%, -50%) rotate(-18deg);
+    top:86%;
+    display:block; width:min(25vw,25rem); height:auto;
+    transform:translate(-50%, -50%) rotate(18deg);
     filter:
       brightness(0.9)
       drop-shadow(2px 4px 3px rgba(0,0,0,0.82))
@@ -1409,7 +1409,7 @@
     }
     .stage{
       height:auto;
-      padding-block:clamp(8.5rem,calc(25vw + 2rem),12rem) clamp(1.5rem,6vw,2.5rem);
+      padding-block:clamp(8.5rem,calc(25vw + 2rem),12rem) clamp(3rem,calc(6vw + 1.5rem),4rem);
     }
     .device-pose{
       /* La pantalla ocupa alrededor del 61% de la carcasa. */
@@ -1417,7 +1417,7 @@
       width:152%;
       transform:perspective(900px) rotateX(3deg) rotateZ(-2.2deg);
     }
-    .psp-postcard{ left:86%; top:32.5%; width:43vw; }
+    .psp-postcard{ left:86%; top:94%; width:33vw; }
     .psp-music-toggle{ left:75%; top:95.5%; width:clamp(2.875rem,12vw,4rem); }
     .psp-music-panel{ bottom:0.5rem; }
     .psp-music-panel:popover-open{ transform-origin:top right; }
