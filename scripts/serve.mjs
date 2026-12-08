@@ -11,8 +11,10 @@ const modulePrefix = 'assets/js/';
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
+  '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.mp4': 'video/mp4',
   '.png': 'image/png',
   '.ttf': 'font/ttf',
   '.txt': 'text/plain; charset=utf-8',
@@ -31,7 +33,40 @@ function resolveFile(relativePath) {
   const name = isModule ? relativePath.slice(modulePrefix.length) : relativePath;
   const file = path.resolve(root, name);
   if (!file.startsWith(`${root}${path.sep}`)) return null;
-  return statSync(file, { throwIfNoEntry: false })?.isFile() ? file : null;
+  const info = statSync(file, { throwIfNoEntry: false });
+  return info?.isFile() ? { file, size: info.size } : null;
+}
+
+function sendFile(request, response, { file, size }) {
+  const type = mimeTypes[path.extname(file)] || 'application/octet-stream';
+  const headers = { 'Content-Type': type, 'Content-Length': size };
+
+  if (type === 'video/mp4') {
+    headers['Accept-Ranges'] = 'bytes';
+    const range = request.method === 'GET' && request.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+    if (range) {
+      const [, first, last] = range;
+      const start = first ? Number(first) : Math.max(0, size - Number(last));
+      const end = first && last ? Math.min(Number(last), size - 1) : size - 1;
+      if (!Number.isSafeInteger(start) || start > end) {
+        response.writeHead(416, { 'Content-Range': `bytes */${size}` });
+        response.end();
+        return;
+      }
+
+      response.writeHead(206, {
+        ...headers,
+        'Content-Length': end - start + 1,
+        'Content-Range': `bytes ${start}-${end}/${size}`,
+      });
+      pipeline(createReadStream(file, { start, end }), response, () => {});
+      return;
+    }
+  }
+
+  response.writeHead(200, headers);
+  if (request.method === 'HEAD') response.end();
+  else pipeline(createReadStream(file), response, () => {});
 }
 
 const server = createServer((request, response) => {
@@ -64,11 +99,7 @@ const server = createServer((request, response) => {
       return;
     }
 
-    response.writeHead(200, {
-      'Content-Type': mimeTypes[path.extname(file)] || 'application/octet-stream',
-    });
-    if (request.method === 'HEAD') response.end();
-    else pipeline(createReadStream(file), response, () => {});
+    sendFile(request, response, file);
   } catch (error) {
     console.error(error);
     sendText(request, response, 500, 'No se pudo servir el sitio.');

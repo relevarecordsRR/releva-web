@@ -11,7 +11,14 @@
 .rr-hub {
   --rr-body: "Archivo", sans-serif; --rr-display: "Anton", Impact, sans-serif; --rr-mono: "IBM Plex Mono", monospace;
   position: relative; z-index: 6; isolation: isolate; padding: 46px 12px 0; color: #e6e4e3;
-  background: radial-gradient(ellipse at 50% 5%, #3b0a0aaa, transparent 45%), repeating-linear-gradient(0deg, #0c0c0e 0 30px, #141416 31px, #050506 33px, #0c0c0e 35px);
+  background-color: #100b09;
+  background-image:
+    linear-gradient(180deg, #0b0909, #110b0ca8 11rem, #110b0c99 55%, #0c0909dc),
+    radial-gradient(ellipse at 50% 40%, transparent 20%, #080607ad),
+    url("../images/releva-hub-background.jpg");
+  background-position: center top;
+  background-repeat: no-repeat, no-repeat, repeat-y;
+  background-size: auto, auto, max(100%, 42rem) auto;
   border-top: 3px solid #565458; box-shadow: 0 -16px 45px #0009; font: 400 16px/1.55 var(--rr-body);
 }
 .rr-hub::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0009, transparent 16% 84%, #0009); }
@@ -112,12 +119,7 @@
 .rr-profile { position: relative; min-width: 0; padding: 4px; border: 1px solid #959196; border-radius: 14px 14px 8px 8px; background: linear-gradient(110deg, #3d373d, #1f1e1e 24% 80%, #454444); box-shadow: inset 0 1px 1px #d2cfcf77, 0 3px 0 #080609, 0 10px 18px #0009; }
 .rr-profile .rr-window-bar { min-height: 29px; padding: 6px 9px; border-radius: 9px 9px 2px 2px; font-size: 10px; }
 .rr-profile-body { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 13px; padding: 15px 11px 12px; background: linear-gradient(140deg, #191717, #100d13); }
-.rr-avatar { position: relative; display: grid; place-items: center; align-self: start; aspect-ratio: 1; overflow: hidden; border: 2px solid #918e8e; box-shadow: inset 0 0 0 3px #100f0f, 0 2px 4px #000; background: repeating-linear-gradient(135deg, #3b0e0e 0 5px, #2a0808 6px 7px, #480e0e 8px 9px); }
-.rr-avatar::before { content: ""; position: absolute; width: 125%; height: 18px; transform: rotate(-28deg); background: linear-gradient(#b1aeae, #464444 40%, #bdbcbc 50%, #312e2e); border: 1px solid #b8b4b4; }
-.rr-avatar span { position: relative; color: #ecebeb; font: italic 400 54px/.9 var(--rr-display); letter-spacing: -.04em; -webkit-text-stroke: 1px #bfbdbd; text-shadow: 3px 3px #161016, -3px -2px #301212, 6px 5px 0 #0008; transform: rotate(-8deg); }
-.rr-avatar small { position: absolute; bottom: 3px; left: 0; right: 0; text-align: center; color: #c5c0c0; font: 400 7px var(--rr-mono); }
-.rr-avatar--felik { background: repeating-radial-gradient(ellipse at 50% 70%, #191818 0 5px, #6c6a6a 6px, #272626 8px 14px); }
-.rr-avatar--felik::before { transform: rotate(28deg); background: linear-gradient(#9b3030, #330a0a, #a84141); border-color: #a04444; }
+.rr-avatar { display: block; align-self: start; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 2px solid #918e8e; box-shadow: 0 2px 4px #000; background: #3b0e0e; }
 .rr-profile-bio { min-width: 0; }
 .rr-profile-role { color: #b69898; font-size: 11px; }
 .rr-profile-bio h3 { display: inline-block; margin: 3px 0 4px; font: 400 40px/1.1 var(--rr-display); letter-spacing: -.01em; }
@@ -143,7 +145,10 @@
 .rr-gamepad circle { fill: #bf3d3d; stroke: #c1a0a0; stroke-width: 1.5; }
 .rr-web-banner > p { margin: 4px 0 14px; color: #cbc7c7; font-size: 14px; }
 .rr-banner-details { margin: 0 -17px; border-top: 1px solid #706969; background: #100f0fb3; }
-.rr-banner-details summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 9px 17px; color: #d3c3c3; font: 500 11px/1.4 var(--rr-mono); list-style: none; cursor: pointer; }
+.rr-banner-details :is(summary, .rr-play-link) { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 9px 17px; color: #d3c3c3; font: 500 11px/1.4 var(--rr-mono); list-style: none; cursor: pointer; }
+.rr-play-link { text-decoration: none; }
+.rr-play-link:hover { color: #fff; background: #351f27; }
+.rr-hub .rr-play-link:focus-visible { outline-offset: -3px; }
 .rr-banner-details summary::-webkit-details-marker { display: none; }
 .rr-details-plus { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid #918b8b; border-radius: 2px; background: linear-gradient(#5e5b5b, #222121); color: #fbf4f4; font-size: 15px; transition: transform .2s; }
 .rr-banner-details[open] .rr-details-plus { transform: rotate(45deg); }
@@ -220,8 +225,6 @@
   .rr-media-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 24px; align-items: center; }
   .rr-media-grid::after { content: ""; position: absolute; z-index: -1; left: 58%; top: 65%; width: 10%; height: 60px; border: 6px solid #070608; border-top: 0; border-radius: 0 0 45px 40px; box-shadow: 0 2px 1px #7772, inset 0 -1px 1px #c2c1c133, 0 6px 6px #000; transform: rotate(-9deg); }
   .rr-profile-body { grid-template-columns: 115px minmax(0, 1fr); padding: 20px 16px 14px; gap: 16px; }
-  .rr-avatar span { font-size: 70px; }
-  .rr-avatar small { font-size: 9px; }
   .rr-profile-role { font-size: 12px; }
   .rr-profile-bio h3 { font-size: 46px; }
   .rr-profile-location { font-size: 14px; }
@@ -236,7 +239,7 @@
   .rr-banner-stamp { font-size: 12px; padding: 6px 10px; }
   .rr-gamepad { width: 88px; height: 62px; }
   .rr-banner-details { margin-inline: -24px; }
-  .rr-banner-details summary, .rr-banner-details > p { padding-inline: 24px; }
+  .rr-banner-details :is(summary, .rr-play-link, p) { padding-inline: 24px; }
   .rr-dossier-inner { grid-template-columns: 210px minmax(0, 1fr); gap: 38px; }
   .rr-dossier-brand svg { width: 160px; }
   .rr-dossier-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }

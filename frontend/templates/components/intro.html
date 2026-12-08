@@ -1,51 +1,56 @@
-<div class="stage-wrap" id="inicio">
-  <div class="stage" id="stage">
-    <div class="surface-photo" aria-hidden="true"></div>
-    <div class="surface-vignette" aria-hidden="true"></div>
-    <div class="spotlight" aria-hidden="true"></div>
-    <div class="ambient-glow glow-cyan" id="glowCyan"></div>
-    <div class="ambient-glow glow-magenta" id="glowMagenta"></div>
+<div class="stage" id="inicio">
+  <div class="surface-photo" aria-hidden="true"></div>
+  <div class="surface-vignette" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="ambient-glow glow-magenta" aria-hidden="true"></div>
 
-    <div class="releva-mark" aria-label="Releva Records">
-      <img class="releva-corner" src="assets/images/releva-corner.webp" alt="">
-      <div class="releva-logo-crop">
-        <img class="releva-logo" id="relevaLogo" src="assets/images/releva-logo.webp" alt="">
-      </div>
+  <div class="releva-mark" aria-label="Releva Records">
+    <img class="releva-corner" src="assets/images/releva-corner.webp" alt="">
+    <div class="releva-logo-crop">
+      <img class="releva-logo" id="relevaLogo" src="assets/images/releva-logo.webp" alt="">
     </div>
+  </div>
 
-    <div class="device-pose">
-      <div class="device-shadow" aria-hidden="true"></div>
-      <div class="monitor vita-shell">
+  <img class="psp-postcard" src="assets/images/psp-postcard.webp" alt="" width="512" height="512" decoding="async">
+  <div class="device-pose">
+    <div class="device-shadow" aria-hidden="true"></div>
+    <div class="monitor vita-shell">
       <img class="vita-frame" id="vitaFrame" src="assets/images/psp-frame.webp" alt="" aria-hidden="true" fetchpriority="high">
-
       <div class="ipod-wrap" id="ipodWrap" style="--ipod-art:url('assets/images/ipod-napkin.webp')" aria-hidden="true"><div class="ipod-art"></div></div>
-
       <div class="ipod-contact-shadow" aria-hidden="true"></div>
-
       <div class="screen-frame vita-screen" id="screenFrame">
-        <canvas id="gl-canvas"></canvas>
+        <video class="intro-video" id="introVideo" data-src="{{introVideoSrc}}" muted loop playsinline preload="none" aria-hidden="true"></video>
         <div class="scanlines"></div>
         <div class="glass-glare"></div>
         <div class="screen-vignette"></div>
-
-        <div class="onscreen-hud">
-          <span id="hudLabel">00%</span>
-          <div class="bar"><div class="bar-fill" id="hudFill"></div></div>
-        </div>
-
-        <div class="onscreen-caption">
-          <span id="cap0" class="show">En cinco</span>
-          <span id="cap1">Cuatro</span>
-          <span id="cap2">Tres</span>
-          <span id="cap3">Dos</span>
-          <span id="cap4">Uno</span>
-          <span id="cap5">¡RELEVA!.com</span>
-        </div>
-
-        <button class="sound-btn vita-audio" id="soundToggle" type="button" aria-pressed="false" aria-label="Activar audio ambiental">audio</button>
       </div>
-      </div>
+      <button class="psp-music-toggle" type="button" popovertarget="pspMusic" aria-label="Abrir reproductor de Spotify">
+        <span class="psp-music-play" aria-hidden="true"></span>
+      </button>
     </div>
-    <div class="scroll-hint" id="scrollHint">scroll para revelar</div>
   </div>
+  <div class="scroll-hint">scroll para continuar</div>
 </div>
+<section class="psp-music-panel" id="pspMusic" popover aria-labelledby="pspMusicTitle">
+  <header class="psp-music-header">
+    <img class="psp-music-logo" src="assets/images/assple-music-logo.webp" alt="Assple" width="44" height="44">
+    <h2 id="pspMusicTitle">Es Releva, Perro!</h2>
+    <button class="psp-music-close" type="button" popovertarget="pspMusic" popovertargetaction="hide" aria-label="Cerrar reproductor">×</button>
+  </header>
+  <div class="psp-music-screen">
+    <iframe
+      title="Playlist Es Releva, Perro! en Spotify"
+      data-src="https://open.spotify.com/embed/playlist/0MHQfmbdUSIwgOvwuIQfqo"
+      height="352"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <footer class="psp-music-controls">
+    <span class="psp-music-vent" aria-hidden="true"></span>
+    <a class="psp-music-link" href="https://open.spotify.com/playlist/0MHQfmbdUSIwgOvwuIQfqo" target="_blank" rel="noopener">
+      Abrir en Spotify <span aria-hidden="true">↗</span>
+    </a>
+  </footer>
+</section>

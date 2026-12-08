@@ -1,6 +1,6 @@
 ﻿# Releva Records
 
-Sitio estático de una sola página con HTML, CSS y JavaScript. La intro del PSP usa Three.js desde CDN y tiene una versión estática cuando WebGL o Three.js no están disponibles. Supabase es el backend opcional de comentarios.
+Sitio estático de una sola página con HTML, CSS y JavaScript. La pantalla del PSP admite un MP4 de introducción. Supabase es el backend opcional de comentarios.
 
 ## Desarrollo local
 
@@ -53,9 +53,11 @@ En comentarios, la interfaz llama al servicio de aplicación. El servicio usa la
 
 ## Contenido y comentarios
 
+Para cambiar la intro del PSP, guarda tu MP4 en `frontend/public/assets/videos/intro-psp.mp4` y recarga la página. El video se reproduce en silencio y en bucle mientras la pantalla del PSP está visible. Cuando no hay un MP4 o está activada la preferencia de movimiento reducido, se muestra el logo fijo.
+
 El último capítulo publicado desde `/admin/index.html` aparece en la barra roja y en el reproductor. Mientras el panel esté sin configurar o el catálogo esté vacío, el sitio usa el bloque `video` de `frontend/src/config.js`.
 
-Mientras la URL del MP4 esté vacía, el reproductor muestra «Señal en espera». Merch y Play están anunciados como próximos.
+Mientras la URL del MP4 esté vacía, el reproductor muestra «Señal en espera». Merch está anunciado como próximo. En Play se puede abrir Bloody Bottles, un minijuego con controles táctiles y de teclado.
 
 Para habilitar comentarios públicos, aplica el SQL de `backend/supabase/migrations/20261115000000_create_comments.sql` en el SQL Editor de Supabase y configura `comments.supabaseUrl` y `comments.supabaseAnonKey` en el frontend. Usa la clave pública `anon`. Los comentarios llegan pendientes y se publican al cambiar `approved` a `true` desde Supabase.
 
@@ -79,6 +81,10 @@ El panel pide la serie, el número de capítulo, su nombre y el archivo MP4. Cad
 4. Publica esta versión del sitio una vez. Después abre `admin/index.html` bajo la URL del sitio, incluso si se publica bajo una subcarpeta. En local, el panel está en [localhost:4173/admin/](http://127.0.0.1:4173/admin/).
 
 Los MP4 quedan en Supabase Storage y su tamaño máximo depende de la [configuración del proyecto](https://supabase.com/docs/guides/storage/uploads/file-limits). Los visitantes ven el nuevo capítulo al recargar la página.
+
+## Clasificación de Bloody Bottles
+
+Ejecuta [el SQL de la clasificación](backend/supabase/setup/bloody-bottles.sql) en el SQL Editor del proyecto de Supabase que usa `episodes` en `frontend/src/config.js`. El jugador elige un alias antes de empezar y la ronda se guarda automáticamente al romper la última botella. El servidor calcula el tiempo entre el primer y el último clic y el sitio muestra los diez mejores tiempos, uno por alias.
 
 ## Publicación
 

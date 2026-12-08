@@ -25,7 +25,9 @@ const combinedText = textFiles.map((file) => fs.readFileSync(file, 'utf8')).join
 
 report(!combinedText.includes('data:image/'), 'Todavía existe una imagen incrustada como data URI');
 report(!combinedText.includes('data:font/'), 'Todavía existe una fuente incrustada como data URI');
-report(!combinedText.includes('.png'), 'Todavía existe una referencia PNG sin optimizar');
+// The small transparent cursor uses PNG for CSS cursor compatibility.
+const textWithoutCursor = combinedText.replaceAll('url("../images/releva-cursor.png")', '');
+report(!textWithoutCursor.includes('.png'), 'Todavía existe una referencia PNG sin optimizar');
 
 const index = fs.readFileSync(indexPath, 'utf8');
 const ids = new Set([...index.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));

@@ -1,14 +1,15 @@
 
 <a class="skip-link" href="#blog">Saltar a la transmisión</a>
 
-<div id="loading">sintonizando releva…</div>
 <header class="belt-header" aria-label="Releva Records">
   <svg class="belt-header-art" viewBox="0 8 2048 114" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Releva Records">
     <image href="assets/images/belt-header.webp" x="0" y="0" width="2048" height="170"></image>
   </svg>
 </header>
 <div class="pachuca-keychain" id="pachucaKeychain" aria-hidden="true"><img src="assets/images/pachuca-keychain.webp" alt=""></div>
-<button class="belt-buckle-button" id="homeBuckle" type="button" data-section="inicio" aria-label="Volver al inicio"><img class="belt-buckle" src="assets/images/belt-buckle.webp" alt="" aria-hidden="true"></button>
+<button class="belt-buckle-button" id="homeBuckle" type="button" data-section="inicio" aria-label="Volver al inicio">
+  <img class="belt-buckle" src="assets/images/belt-buckle.webp" alt="" aria-hidden="true">
+</button>
 <button class="nav-curtain-toggle nav-curtain-toggle--left" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNav">
   <span>Menú</span>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5z"></path></svg>
@@ -19,13 +20,57 @@
 </button>
 <nav class="keyboard-drop" id="primaryNav" aria-label="Navegación principal">
   <div class="keyboard-grid">
-    <div class="d3warpper"><div class="cover"><button class="button" type="button" data-section="blog">BLOG</button></div></div>
-    <div class="d3warpper"><div class="cover"><button class="button" type="button" data-section="merch">MERCH</button></div></div>
-    <div class="d3warpper"><div class="cover"><button class="button" type="button" data-section="c4rlo">c4rlo</button></div></div>
-    <div class="buckle-key-gap" aria-hidden="true"></div>
-    <div class="d3warpper"><div class="cover"><button class="button" type="button" data-section="felik">FELIK</button></div></div>
-    <div class="d3warpper"><div class="cover"><button class="button" type="button" data-section="play">PLAY</button></div></div>
-    <div class="d3warpper"><div class="cover"><button class="button" type="button" data-section="about-us">ABOUT US</button></div></div>
+    <div class="d3warpper">
+      <div class="cover cover--badge">
+        <button class="button button--badge" type="button" data-section="blog" aria-label="Blog">
+          <img class="nav-badge" src="assets/images/nav-blog.webp" alt="">
+        </button>
+      </div>
+      <span class="nav-section-label" data-label="Blog" aria-hidden="true"></span>
+    </div>
+    <div class="d3warpper">
+      <div class="cover cover--badge">
+        <button class="button button--badge" type="button" data-section="merch" aria-label="Merch">
+          <img class="nav-badge nav-badge--inverted" src="assets/images/nav-merch.webp" alt="">
+        </button>
+      </div>
+      <span class="nav-section-label nav-section-label--merch" data-label="Merch" aria-hidden="true"></span>
+    </div>
+    <div class="d3warpper">
+      <div class="cover cover--badge">
+        <button class="button button--badge button--artist-badge" type="button" data-section="c4rlo" aria-label="c4rlo">
+          <img class="nav-badge" src="assets/images/nav-c4rlo.webp" alt="">
+        </button>
+      </div>
+      <span class="nav-section-label" data-label="c4rlo" aria-hidden="true"></span>
+    </div>
+    <div class="buckle-key-gap" aria-hidden="true">
+      <span class="nav-section-label" data-label="Inicio" aria-hidden="true"></span>
+    </div>
+    <div class="d3warpper">
+      <div class="cover cover--badge">
+        <button class="button button--badge button--artist-badge" type="button" data-section="felik" aria-label="Felik">
+          <img class="nav-badge" src="assets/images/nav-felik.webp" alt="">
+        </button>
+      </div>
+      <span class="nav-section-label" data-label="Felik" aria-hidden="true"></span>
+    </div>
+    <div class="d3warpper">
+      <div class="cover cover--badge">
+        <button class="button button--badge" type="button" data-section="play" aria-label="Play">
+          <img class="nav-badge" src="assets/images/nav-play.webp" alt="">
+        </button>
+      </div>
+      <span class="nav-section-label" data-label="Play" aria-hidden="true"></span>
+    </div>
+    <div class="d3warpper">
+      <div class="cover cover--badge">
+        <button class="button button--badge" type="button" data-section="about-us" aria-label="About Us">
+          <img class="nav-badge" src="assets/images/nav-about.webp" alt="">
+        </button>
+      </div>
+      <span class="nav-section-label" data-label="About Us" aria-hidden="true"></span>
+    </div>
   </div>
 </nav>
 <button class="skip-intro" id="skipIntro" type="button">saltar intro</button>

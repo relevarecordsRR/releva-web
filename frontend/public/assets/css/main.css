@@ -27,19 +27,7 @@
     position:fixed; inset:0; z-index:50; pointer-events:none;
     opacity:0.12;
     background:repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,255,255,0.018) 4px);
-    mix-blend-mode:screen;
   }
-
-  #loading{
-    position:fixed; inset:0; background:var(--bg);
-    display:flex; align-items:center; justify-content:center;
-    z-index:60; transition:opacity .8s ease;
-    font-family:'Inter', Arial, Helvetica, sans-serif;
-    font-variant-numeric:tabular-nums;
-    font-size:0.75rem; letter-spacing:0.3em; color:var(--ice);
-    text-transform:uppercase;
-  }
-  #loading.hide{ opacity:0; pointer-events:none; }
 
   .belt-header{
     position:fixed;
@@ -123,6 +111,7 @@
     transform-origin:50% 3.5%;
     pointer-events:none;
     will-change:transform;
+    animation:keychainSwing 3.1s ease-in-out infinite;
     transition:width 280ms ease, right 280ms ease, opacity 280ms ease;
   }
   .pachuca-keychain img{
@@ -138,16 +127,7 @@
       drop-shadow(7px 10px 5px rgba(0,0,0,0.72))
       drop-shadow(17px 24px 17px rgba(0,0,0,0.58));
   }
-  body.intro-static .pachuca-keychain{
-    animation:keychainFallback 3.1s ease-in-out infinite;
-  }
-  body.intro-static #gl-canvas{
-    background:
-      radial-gradient(circle at 50% 50%, rgba(103,201,220,0.12), transparent 42%),
-      url('../images/releva-logo-3d.webp') center / 68% auto no-repeat,
-      #020202;
-  }
-  @keyframes keychainFallback{
+  @keyframes keychainSwing{
     0%,100%{ transform:rotate(-3deg); }
     50%{ transform:rotate(4deg); }
   }
@@ -195,7 +175,7 @@
   }
   .keyboard-grid{
     position:absolute;
-    inset:19px 26px 18px;
+    inset:19px 26px 0;
     z-index:2;
     display:grid;
     grid-template-columns:
@@ -203,12 +183,11 @@
       minmax(190px, 230px)
       repeat(3, minmax(66px, 82px));
     justify-content:center;
-    align-items:center;
     gap:clamp(7px, 0.8vw, 11px);
     perspective:300px;
   }
   .buckle-key-gap{
-    height:100%;
+    position:relative;
     pointer-events:none;
   }
   /* From Uiverse.io by chintu_2484 — adaptado a las etiquetas del header */
@@ -218,7 +197,7 @@
   .keyboard-drop .button{ pointer-events:auto; }
   .keyboard-drop .d3warpper{
     position:relative;
-    height:64px;
+    padding-bottom:18px;
     transform-style:preserve-3d;
     perspective:100px;
     display:flex;
@@ -265,6 +244,97 @@
     box-shadow:0px 4px 0px 0.2px rgb(116, 116, 116, 0);
     transform:translateY(4.5px);
     transition:80ms;
+  }
+  .keyboard-drop .cover--badge{
+    padding-bottom:0;
+    background:none;
+    box-shadow:none;
+  }
+  .keyboard-drop .button--badge{
+    display:grid;
+    place-items:center;
+    width:100%;
+    height:64px;
+    padding:2px;
+    border:0;
+    background:none;
+    box-shadow:none;
+  }
+  .keyboard-drop .button--artist-badge{ height:78px; }
+  .keyboard-drop .button--badge:active{ box-shadow:none; }
+  .keyboard-drop .button--badge:focus-visible{
+    outline:2px solid #f8dadc;
+    outline-offset:0;
+  }
+  .nav-badge{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    filter:drop-shadow(0 4px 2px #000c) drop-shadow(0 0 3px #fff4);
+    pointer-events:none;
+  }
+  .nav-badge--inverted{ transform:rotate(180deg); }
+  .button--badge:hover .nav-badge{
+    filter:brightness(1.16) drop-shadow(0 4px 2px #000c) drop-shadow(0 0 4px #fff6);
+  }
+  .nav-section-label{
+    position:absolute;
+    top:100%; left:50%; z-index:0;
+    display:grid; place-items:center;
+    width:max-content; min-width:5rem;
+    padding:0.35rem 0.7rem 0.8rem;
+    border:1px solid #584449;
+    border-top:0;
+    border-bottom:2px solid #a31224;
+    border-radius:0 0 0.45rem 0.45rem;
+    background:
+      repeating-linear-gradient(90deg, #ffffff09 0 1px, transparent 3px 9px),
+      linear-gradient(#21161a, #10090c 75%, #080506);
+    box-shadow:0 0.4rem 0.7rem #000a, inset 0 0.25rem 0.5rem #0008;
+    opacity:0;
+    visibility:hidden;
+    clip-path:inset(0 -0.8rem 100% -0.8rem);
+    transform:translate(-50%, -0.25rem);
+    transition:clip-path 220ms ease, opacity 140ms ease, transform 220ms ease, visibility 0s linear 220ms;
+    pointer-events:none;
+  }
+  .nav-section-label--merch{ padding-top:3.15rem; }
+  .nav-section-label::before,
+  .nav-section-label::after{
+    content:attr(data-label);
+    grid-area:1 / 1;
+    white-space:nowrap;
+  }
+  .nav-section-label::before{
+    color:#fff;
+    font:400 1.5rem/1 Impact, 'Anton', 'Arial Black', sans-serif;
+    letter-spacing:0.025em;
+    text-transform:uppercase;
+    -webkit-text-stroke:0.055em #000;
+    paint-order:stroke fill;
+  }
+  .nav-section-label::after{
+    color:#e32b38;
+    font:400 1.35rem/1 'RelevaRecords', cursive;
+    letter-spacing:0;
+    transform:translateY(0.42em) rotate(-9deg);
+  }
+  .d3warpper:has(.button--badge:focus-visible) > .nav-section-label,
+  body:has(.belt-buckle-button:focus-visible) .buckle-key-gap > .nav-section-label{
+    opacity:1; visibility:visible;
+    clip-path:inset(0 -0.8rem -0.8rem -0.8rem);
+    transform:translate(-50%, 0);
+    transition-delay:0s;
+  }
+  @media (hover:hover) and (pointer:fine){
+    .d3warpper:has(.button--badge:hover) > .nav-section-label,
+    body:has(.belt-buckle-button:hover) .buckle-key-gap > .nav-section-label{
+      opacity:1; visibility:visible;
+      clip-path:inset(0 -0.8rem -0.8rem -0.8rem);
+      transform:translate(-50%, 0);
+      transition-delay:0s;
+    }
   }
   .nav-curtain-toggle{
     position:fixed;
@@ -439,14 +509,21 @@
     color:#fff; border-color:var(--cyan); background:rgba(103,201,220,0.12);
     outline:none;
   }
+  body.compact-nav .skip-intro{ visibility:hidden; }
 
-  .stage-wrap{ height:300vh; position:relative; }
   .stage{
-    position:sticky; top:0;
+    position:relative;
     height:100vh; height:100dvh; width:100%;
     background:#000;
     display:flex; align-items:center; justify-content:center;
     overflow:hidden;
+  }
+  .stage::after{
+    content:"";
+    position:absolute; inset:0 0 0 auto; z-index:2;
+    width:min(14vw,10rem);
+    background:linear-gradient(90deg, transparent, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.76));
+    pointer-events:none;
   }
 
   /* ---------- superficie oscura y luz dirigida ---------- */
@@ -505,6 +582,19 @@
   .glow-cyan{ background:radial-gradient(circle, rgba(103,201,220,0.28), transparent 68%); left:8%; opacity:0.34; }
   .glow-magenta{ background:radial-gradient(circle, rgba(114,67,217,0.27), transparent 68%); right:8%; opacity:0.3; }
 
+  .psp-postcard{
+    position:absolute; z-index:2;
+    left:min(90%, calc(50% + min(44vw,580px) + 9.25rem));
+    top:clamp(31%, calc(31% + (100vw - 90rem) / 8), 38%);
+    display:block; width:min(33vw,33rem); height:auto;
+    transform:translate(-50%, -50%) rotate(-18deg);
+    filter:
+      brightness(0.9)
+      drop-shadow(2px 4px 3px rgba(0,0,0,0.82))
+      drop-shadow(clamp(7px,0.9vw,14px) clamp(10px,1.25vw,22px) clamp(8px,1vw,17px) rgba(0,0,0,0.8));
+    pointer-events:none; user-select:none;
+  }
+
   /* ---------- la consola portátil ---------- */
   .device-pose{
     position:relative;
@@ -527,10 +617,17 @@
     position:relative;
     z-index:1;
     width:min(88vw, 1160px);
-    filter:drop-shadow(0 40px 70px rgba(0,0,0,0.85));
     transform-origin:50% 50%;
-    transform-style:preserve-3d;
-    will-change:transform, filter;
+    will-change:transform;
+  }
+  .monitor::before{
+    content:"";
+    position:absolute; inset:0 1%;
+    border-radius:19% / 42%;
+    box-shadow:
+      6px 4px 16px 2px rgba(0,0,0,0.8),
+      0 40px 100px rgba(0,0,0,0.85);
+    pointer-events:none;
   }
   .device-pose .monitor{ width:100%; }
   .vita-shell{
@@ -542,6 +639,155 @@
     width:100%; height:100%; object-fit:contain;
     pointer-events:none; user-select:none;
   }
+  .psp-music-toggle{
+    position:absolute; left:92%; top:80%; z-index:6;
+    anchor-name:--psp-music-disc;
+    display:grid; place-items:center;
+    width:clamp(3.5rem,9.75%,7rem); aspect-ratio:1;
+    padding:0; border:0; border-radius:50%;
+    background:none;
+    cursor:pointer;
+    transform:translate(-50%, -50%);
+    filter:drop-shadow(0 1px 1px #290509) drop-shadow(2px 5px 5px #000b);
+  }
+  .psp-music-toggle::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:50%;
+    background:url("../images/psp-stamp-disc.jpg") center / 139% auto no-repeat;
+    animation:psp-disc-spin 8s linear infinite;
+    pointer-events:none;
+  }
+  .psp-music-play{
+    position:relative;
+    display:grid; place-items:center;
+    width:42%; aspect-ratio:1;
+    border:1px solid #fffc; border-radius:50%;
+    background:#170a0be6;
+    pointer-events:none;
+  }
+  .psp-music-play::before{
+    content:"";
+    width:38%; height:45%;
+    background:#fff;
+    clip-path:polygon(0 0, 100% 50%, 0 100%);
+    transform:translateX(12%);
+  }
+  .psp-music-toggle:hover .psp-music-play{ background:#800d1b; }
+  .psp-music-toggle:focus-visible{
+    outline:2px solid #fff;
+    outline-offset:4px;
+  }
+  @keyframes psp-disc-spin{
+    to{ transform:rotate(1turn); }
+  }
+  .psp-music-panel{
+    --psp-music-width:min(26rem, calc(100% - 1rem));
+    position:fixed;
+    inset:auto 0.5rem 0.5rem auto;
+    width:var(--psp-music-width);
+    max-height:calc(100dvh - 1rem);
+    margin:0; padding:0.375rem;
+    overflow:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    border:1px solid #9b5c61; border-radius:1.5rem;
+    background:
+      repeating-linear-gradient(0deg, #fff0ef0a 0 1px, transparent 1px 4px),
+      linear-gradient(148deg, #742c33, #2b1015 25%, #1b1518 60%, #48141d 89%, #76252e);
+    color:#f7f1f1;
+    font-family:-apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+    box-shadow:
+      inset 0 1px 1px #f4c2bead, inset 0 -3px 4px #100407,
+      0 0 0 1px #10070b, 0 3px 0 #1d0b11, 0 4px 0 #763740,
+      5px 12px 20px #000a, 12px 22px 48px #000b;
+  }
+  @supports (right:anchor(right)){
+    .psp-music-panel{
+      position-anchor:--psp-music-disc;
+      right:clamp(0.5rem, anchor(right, 0.5rem), calc(100% - var(--psp-music-width) - 0.5rem));
+      bottom:clamp(0.5rem, calc(anchor(top, 0px) + 0.625rem), max(0.5rem, calc(100dvh - 30rem)));
+    }
+  }
+  .psp-music-panel:popover-open{
+    transform-origin:bottom right;
+    animation:psp-music-unfold 280ms cubic-bezier(.18, .78, .29, 1) both;
+  }
+  @keyframes psp-music-unfold{
+    from{ opacity:0; transform:perspective(700px) translateY(0.9rem) rotateX(-24deg) scale(0.86); }
+    to{ opacity:1; transform:none; }
+  }
+  .psp-music-header{
+    display:grid;
+    grid-template-columns:auto minmax(0, 1fr) auto;
+    align-items:center;
+    gap:0.375rem;
+    padding:0 0.125rem 0.1875rem;
+  }
+  .psp-music-logo{
+    display:block;
+    border-radius:50%;
+    background:radial-gradient(circle, #140c11 49%, #a88388 50%, #4a282d 53%, transparent 55%);
+    filter:drop-shadow(0 1px 1px #0009);
+  }
+  .psp-music-header h2{
+    margin:0;
+    font-size:1.125rem;
+    font-weight:600;
+    line-height:1.15;
+    text-shadow:0 1px 1px #000;
+  }
+  .psp-music-close{
+    width:2.75rem; height:2.75rem;
+    position:relative;
+    padding:0; border:0; border-radius:50%;
+    background:transparent; color:#f0e3e3;
+    font:inherit;
+    font-size:1.25rem;
+    line-height:1;
+    cursor:pointer;
+    isolation:isolate;
+  }
+  .psp-music-close::before{
+    content:"";
+    position:absolute; inset:0.5rem; z-index:-1;
+    border:1px solid #bb8b8f6e; border-radius:50%;
+    background:linear-gradient(#3f2e32, #170f12);
+    box-shadow:0 1px 2px #000a;
+  }
+  .psp-music-close:hover::before{ background:linear-gradient(#8d343f, #39161e); }
+  .psp-music-screen{
+    padding:0.125rem;
+    border:1px solid #0a0708; border-radius:0.9375rem;
+    background:#0c0b0c;
+    box-shadow:inset 0 1px 2px #000, 0 1px 0 #eaa8a052;
+  }
+  .psp-music-screen iframe{
+    display:block;
+    width:100%;
+    border:0; border-radius:0.75rem;
+  }
+  .psp-music-controls{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-inline:0.75rem;
+    gap:0.5rem;
+  }
+  .psp-music-vent{
+    width:2rem; height:0.375rem;
+    border-radius:0.25rem;
+    background:repeating-linear-gradient(90deg, #0f090b 0 3px, #a3696d55 3px 4px);
+    box-shadow:inset 0 1px 2px #000, 0 1px 0 #d7a7a74d;
+  }
+  .psp-music-link{
+    display:inline-flex; align-items:center; gap:0.375rem;
+    min-height:2.75rem;
+    color:inherit;
+    font-size:0.8125rem;
+    font-weight:500;
+    text-decoration:none;
+  }
+  .psp-music-link:hover{ text-decoration:underline; }
+  .psp-music-panel :is(button, a):focus-visible{ outline:2px solid #fff; outline-offset:1px; }
   .ipod-wrap{
     position:absolute;
     right:-14%; bottom:-52%;
@@ -666,14 +912,21 @@
     position:relative;
     width:100%;
     aspect-ratio:4/3;
-    background:#000;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(103,201,220,0.12), transparent 42%),
+      url('../images/releva-logo-3d.webp') center / 68% auto no-repeat,
+      #020202;
     border-radius:12px;
     overflow:hidden;
     box-shadow:
       inset 0 0 0 3px #111,
       inset 0 0 30px rgba(0,0,0,0.9);
   }
-  #gl-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .intro-video{
+    position:absolute; inset:0; width:100%; height:100%;
+    display:block; object-fit:cover; opacity:0; pointer-events:none;
+  }
+  .intro-video.has-frame{ opacity:1; }
 
   .scanlines{
     position:absolute; inset:0; pointer-events:none; z-index:3;
@@ -681,7 +934,6 @@
       rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
       rgba(0,0,0,0.18) 3px, rgba(0,0,0,0.18) 3px
     );
-    mix-blend-mode:multiply;
     opacity:0.55;
   }
   .glass-glare{
@@ -693,34 +945,6 @@
     box-shadow:inset 0 0 60px 10px rgba(0,0,0,0.4);
     border-radius:12px;
   }
-
-  /* ---------- HUD / texto "en pantalla" ---------- */
-  .onscreen-caption{
-    position:absolute; left:0; right:0; bottom:9%;
-    text-align:center; z-index:4; pointer-events:none; padding:0 8%;
-  }
-  .onscreen-caption span{
-    font-family:'Inter', Arial, Helvetica, sans-serif;
-    font-variant-numeric:tabular-nums;
-    font-size:clamp(0.75rem, 1.6vw, 0.9rem);
-    letter-spacing:0.28em; text-transform:none;
-    color:var(--cyan);
-    text-shadow:0 0 8px rgba(47,216,240,0.75);
-    opacity:0; transition:opacity .5s ease;
-    display:block;
-  }
-  .onscreen-caption span.show{ opacity:1; }
-
-  .onscreen-hud{
-    position:absolute; top:4%; left:5%; z-index:4;
-    font-family:'Inter', Arial, Helvetica, sans-serif; font-size:0.75rem;
-    font-variant-numeric:tabular-nums;
-    color:rgba(47,216,240,0.85); letter-spacing:0.1em;
-    display:flex; align-items:center; gap:8px;
-    text-shadow:0 0 6px rgba(47,216,240,0.6);
-  }
-  .onscreen-hud .bar{ width:70px; height:2px; background:rgba(47,216,240,0.15); overflow:hidden; }
-  .onscreen-hud .bar-fill{ height:100%; width:0%; background:var(--cyan); box-shadow:0 0 6px var(--cyan); }
 
   /* ---------- tira inferior del bezel: bocinas, luz, botón ---------- */
   .bezel-strip{
@@ -755,24 +979,6 @@
     background:var(--cyan);
     box-shadow:0 0 6px 2px rgba(103,201,220,0.9);
   }
-  .sound-btn{
-    font-family:'Inter', Arial, Helvetica, sans-serif; font-size:0.75rem;
-    letter-spacing:0.08em; text-transform:uppercase;
-    background:linear-gradient(165deg, #f2f3f5, #c7cad2);
-    border:1px solid rgba(0,0,0,0.15);
-    color:#5a5d66;
-    padding:5px 10px; border-radius:5px; cursor:pointer;
-    box-shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 2px 3px rgba(0,0,0,0.15);
-  }
-  .sound-btn:active{ box-shadow:inset 0 1px 3px rgba(0,0,0,0.3); }
-  .vita-audio{
-    position:absolute; right:3.2%; top:3.5%; z-index:5;
-    color:rgba(255,255,255,0.78);
-    background:rgba(4,8,12,0.55);
-    border-color:rgba(103,201,220,0.35);
-    box-shadow:0 0 16px rgba(103,201,220,0.12);
-    backdrop-filter:blur(8px);
-  }
 
   /* ---------- cuello y base del monitor ---------- */
   .neck{
@@ -796,16 +1002,10 @@
     color:rgba(255,255,255,0.42);
     font:500 0.75rem/1 'Inter', Arial, Helvetica, sans-serif;
     letter-spacing:0.19em; text-transform:uppercase;
-    transition:opacity .35s ease;
   }
   .scroll-hint::before{
     content:""; width:34px; height:1px;
     background:linear-gradient(90deg, transparent, var(--cyan));
-    animation:hintPulse 1.7s ease-in-out infinite;
-  }
-  @keyframes hintPulse{
-    0%,100%{ opacity:0.25; transform:scaleX(0.72); }
-    50%{ opacity:1; transform:scaleX(1); }
   }
 
   .media-comments-section{
@@ -1173,20 +1373,21 @@
       transform:translateX(-50%);
     }
     .keyboard-drop{
+      --keyboard-scale:0.54;
       top:56px;
       width:680px;
       height:106px;
-      transform:translateX(-50%) scale(0.54) perspective(720px) rotateX(7deg);
+      transform:translateX(-50%) scale(var(--keyboard-scale)) perspective(720px) rotateX(7deg);
       transform-origin:50% 0;
     }
     .belt-buckle-button{
       top:5px;
-      width:130px;
+      width:clamp(108px, 33.33vw, 130px);
     }
     .pachuca-keychain{
-      top:46px;
-      right:-70px;
-      width:240px;
+      top:clamp(1.875rem,6vw,2.875rem);
+      right:clamp(-3.5rem,-10vw,-1.75rem);
+      width:clamp(7rem,27vw,10rem);
     }
     .nav-curtain-toggle{
       top:72px;
@@ -1200,18 +1401,26 @@
     .nav-curtain-toggle--right{ left:calc(50% + 112px); }
     body.compact-nav .keyboard-drop{
       top:-22px;
-      transform:translateX(-50%) translateY(-92px) scale(0.54) perspective(720px) rotateX(52deg) scaleY(0.34);
+      transform:translateX(-50%) translateY(-92px) scale(var(--keyboard-scale)) perspective(720px) rotateX(52deg) scaleY(0.34);
     }
     body.compact-nav.nav-open .keyboard-drop{
       top:56px;
-      transform:translateX(-50%) scale(0.54) perspective(720px) rotateX(7deg);
+      transform:translateX(-50%) scale(var(--keyboard-scale)) perspective(720px) rotateX(7deg);
     }
-    .stage-wrap{ height:240vh; }
-    .monitor{ width:96vw; }
+    .stage{
+      height:auto;
+      padding-block:clamp(8.5rem,calc(25vw + 2rem),12rem) clamp(1.5rem,6vw,2.5rem);
+    }
     .device-pose{
-      width:96vw;
-      transform:perspective(900px) rotateX(3deg) rotateZ(-2.2deg) translateY(10vh);
+      /* La pantalla ocupa alrededor del 61% de la carcasa. */
+      flex:none;
+      width:152%;
+      transform:perspective(900px) rotateX(3deg) rotateZ(-2.2deg);
     }
+    .psp-postcard{ left:86%; top:32.5%; width:43vw; }
+    .psp-music-toggle{ left:75%; top:95.5%; width:clamp(2.875rem,12vw,4rem); }
+    .psp-music-panel{ bottom:0.5rem; }
+    .psp-music-panel:popover-open{ transform-origin:top right; }
     .ipod-wrap{ right:-22%; bottom:-56%; width:66%; }
     .ipod-contact-shadow{ right:-16%; bottom:-39%; width:68%; height:50%; }
     .releva-mark{
@@ -1219,12 +1428,17 @@
       width:240px; height:212px;
     }
     .skip-intro{ top:14px; right:14px; }
-    .scroll-hint{ bottom:18px; }
+    .scroll-hint{ display:none; }
+  }
+
+  @media (max-width:360px){
+    .keyboard-drop{ --keyboard-scale:0.46; }
   }
 
   @media (prefers-reduced-motion:reduce){
-    .stage-wrap{ height:140vh; }
-    .scroll-hint::before{ animation:none; }
     *{ scroll-behavior:auto !important; }
-    body.intro-static .pachuca-keychain{ animation:none; transform:rotate(2deg); }
+    .pachuca-keychain{ animation:none; transform:rotate(2deg); }
+    .psp-music-toggle::before{ animation:none; }
+    .psp-music-panel:popover-open{ animation:none; }
+    .nav-section-label{ transition:none; }
   }

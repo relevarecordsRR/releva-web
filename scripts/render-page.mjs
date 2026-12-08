@@ -1,6 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { templateRoot } from './site-paths.mjs';
+import { publicRoot, templateRoot } from './site-paths.mjs';
+
+const introVideoSrc = 'assets/videos/intro-psp.mp4';
 
 function renderTemplate(file, ancestors = []) {
   if (ancestors.includes(file)) {
@@ -14,5 +16,6 @@ function renderTemplate(file, ancestors = []) {
 }
 
 export function renderPage() {
-  return renderTemplate('index.html');
+  const introVideo = statSync(path.join(publicRoot, introVideoSrc), { throwIfNoEntry: false });
+  return renderTemplate('index.html').replace('{{introVideoSrc}}', introVideo?.isFile() ? introVideoSrc : '');
 }

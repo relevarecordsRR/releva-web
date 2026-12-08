@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18070b">
+  <title>Bloody Bottles · Releva Records</title>
+  <link rel="icon" href="../../assets/images/releva-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="../../assets/css/botellas.css">
+  <script type="module" src="../../assets/js/features/games/botellas.js"></script>
+</head>
+<body>
+  <main class="arcade">
+    <header class="arcade-header">
+      <a class="arcade-exit" href="../../#play"><span aria-hidden="true">←</span> Volver a Play</a>
+      <div class="arcade-title"><span>RELEVA RECORDS</span><h1><span class="title-chrome">BLOODY</span> <em>BOTTLES</em></h1></div>
+      <p class="arcade-instructions">Rompe las ocho botellas en el menor tiempo.</p>
+    </header>
+
+    <section class="cabinet" aria-label="Tablero de Bloody Bottles">
+      <form id="start-form" class="score-form" method="post">
+        <label for="score-name">Nombre para la clasificación</label>
+        <div class="score-actions">
+          <input id="score-name" name="alias" type="text" autocomplete="nickname" maxlength="32" required>
+          <button type="submit">Empezar partida</button>
+        </div>
+      </form>
+      <div class="scene">
+        <div class="scoreboard">
+          <div><span>Rotas</span><strong id="bottles-count">0 / 8</strong></div>
+          <div><span>Tiempo</span><strong id="round-time">0.0 s</strong></div>
+          <div><span>Récord</span><strong id="best-time">—</strong></div>
+        </div>
+        <div class="shelves" id="shelves">
+          <div class="shelf">
+            <button class="bottle" type="button" aria-label="Botella 1" disabled><span class="glass" aria-hidden="true"></span></button>
+            <button class="bottle" type="button" aria-label="Botella 2" disabled><span class="glass" aria-hidden="true"></span></button>
+            <button class="bottle" type="button" aria-label="Botella 3" disabled><span class="glass" aria-hidden="true"></span></button>
+            <button class="bottle" type="button" aria-label="Botella 4" disabled><span class="glass" aria-hidden="true"></span></button>
+          </div>
+          <div class="shelf">
+            <button class="bottle" type="button" aria-label="Botella 5" disabled><span class="glass" aria-hidden="true"></span></button>
+            <button class="bottle" type="button" aria-label="Botella 6" disabled><span class="glass" aria-hidden="true"></span></button>
+            <button class="bottle" type="button" aria-label="Botella 7" disabled><span class="glass" aria-hidden="true"></span></button>
+            <button class="bottle" type="button" aria-label="Botella 8" disabled><span class="glass" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <canvas id="glass-effects" class="glass-effects" aria-hidden="true"></canvas>
+      </div>
+      <div class="cabinet-footer">
+        <div class="round-messages">
+          <p id="round-status" role="status"></p>
+          <p id="score-status" role="status"></p>
+        </div>
+        <button id="retry-score" type="button" hidden>Reintentar guardado</button>
+        <button id="reset-round" type="button" disabled>Reiniciar <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+    <p class="keyboard-help">Teclado: flechas para moverte, Enter o Espacio para romper.</p>
+    <section class="ranking" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Mejores tiempos</h2>
+      <p id="ranking-status" role="status">Cargando clasificación…</p>
+      <ol id="ranking-list" class="ranking-list"></ol>
+    </section>
+    <noscript><p>Activa JavaScript para jugar.</p></noscript>
+  </main>
+</body>
+</html>

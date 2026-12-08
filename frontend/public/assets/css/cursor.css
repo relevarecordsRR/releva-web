@@ -1,0 +1,14 @@
+@media (hover: hover) and (pointer: fine) {
+  body {
+    --releva-cursor: url("../images/releva-cursor.png") 11 1;
+    cursor: var(--releva-cursor), auto;
+  }
+
+  body :is(a[href], button, summary):not(:disabled) {
+    cursor: var(--releva-cursor), pointer;
+  }
+
+  body :is(textarea, input[type="text"]) {
+    cursor: text;
+  }
+}
