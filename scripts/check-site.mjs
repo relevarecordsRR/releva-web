@@ -36,7 +36,7 @@ report(ids.size === allIds.length, 'Existen IDs HTML duplicados');
 const navigationTargets = [...index.matchAll(/data-section="([^"]+)"/g)].map((match) => match[1]);
 navigationTargets.forEach((target) => report(ids.has(target), `La navegación apunta a una sección inexistente: ${target}`));
 
-const htmlAssetReferences = [...index.matchAll(/(?:src|href)="(assets\/[^"#?]+)"/g)].map((match) => match[1]);
+const htmlAssetReferences = [...index.matchAll(/(?:src|href)="(assets\/[^"#?]+)(?:[?#][^"]*)?"/g)].map((match) => match[1]);
 const cssReferences = textFiles
   .filter((file) => file.endsWith('.css'))
   .flatMap((file) => {
