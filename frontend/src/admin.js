@@ -1,27 +1,53 @@
-import { siteConfig } from '../../../config.js';
-import { readEpisodeDraft } from '../domain/episode.js';
-import { createEpisodeApi } from '../infrastructure/supabase.js';
-import { createEpisodeUploader } from '../infrastructure/upload.js';
+import { siteConfig } from './config.js';
+import { readEpisodeDraft } from './features/episodes/domain/episode.js';
+import { createEpisodeApi } from './features/episodes/infrastructure/supabase.js';
+import { createEpisodeUploader } from './features/episodes/infrastructure/upload.js';
+import { initSiteCopyEditor } from './features/site-copy/admin.js';
+import { createSiteCopyApi } from './features/site-copy/supabase.js';
 
 const status = document.getElementById('panelStatus');
 const login = document.getElementById('signIn');
 const form = document.getElementById('episodeForm');
 const signOut = document.getElementById('signOut');
 const progress = document.getElementById('uploadProgress');
+const navigation = document.getElementById('adminNavigation');
+const sections = [...document.querySelectorAll('[data-admin-section]')];
+const buttons = [...navigation.querySelectorAll('[data-admin-view]')];
 const api = createEpisodeApi(siteConfig.episodes);
 
 if (api) {
   startPanel(api);
 } else {
-  status.textContent = 'Configura Supabase para habilitar el panel de capítulos.';
+  status.textContent = 'Configura Supabase para habilitar el panel de administración.';
 }
 
 function startPanel(api) {
   let session;
   let staged;
   const upload = createEpisodeUploader(api, getToken);
+  const textEditor = initSiteCopyEditor({
+    api: createSiteCopyApi(siteConfig.episodes),
+    getToken,
+    setPublishing,
+  });
   login.hidden = false;
   status.textContent = 'Inicia sesión con tu cuenta de Releva.';
+
+  function setPublishing(active) {
+    signOut.disabled = active;
+    for (const button of buttons) button.disabled = active;
+  }
+
+  function showSection(view) {
+    for (const section of sections) section.hidden = section.dataset.adminSection !== view;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.adminView === view));
+    status.textContent = '';
+    if (view === 'site-copy') textEditor.load();
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => showSection(button.dataset.adminView));
+  }
 
   function setSession(value) {
     session = { ...value, expiresAt: value.expires_at ?? Date.now() / 1000 + value.expires_in };
@@ -59,7 +85,8 @@ function startPanel(api) {
         password: credentials.get('password'),
       }));
       login.hidden = true;
-      form.hidden = false;
+      navigation.hidden = false;
+      showSection('episodes');
       signOut.hidden = false;
       status.textContent = '';
       form.elements.series.focus();
@@ -71,7 +98,7 @@ function startPanel(api) {
     submit(form.querySelector('button'), async () => {
       const draft = readEpisodeDraft(new FormData(form), form.elements.video.files[0]);
       const signature = JSON.stringify([draft.series_title, draft.episode_number, draft.episode_title]);
-      signOut.disabled = true;
+      setPublishing(true);
       progress.hidden = true;
       try {
         status.textContent = 'Guardando datos del capítulo…';
@@ -97,14 +124,19 @@ function startPanel(api) {
         staged = null;
         form.reset();
       } finally {
-        signOut.disabled = false;
+        setPublishing(false);
       }
     });
   });
 
   signOut.addEventListener('click', () => {
     submit(signOut, async () => {
-      form.hidden = true;
+      for (const section of sections) section.hidden = true;
+      navigation.hidden = true;
+      textEditor.reset();
+      staged = null;
+      form.reset();
+      progress.hidden = true;
       signOut.hidden = true;
       login.hidden = false;
       const token = session.access_token;

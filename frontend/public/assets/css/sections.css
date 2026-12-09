@@ -29,6 +29,8 @@
 .rr-hub a { color: inherit; }
 .rr-hub button { font: inherit; }
 .rr-hub :where(h2, h3, p) { margin: 0; }
+.rr-hub [data-site-copy] { overflow-wrap: anywhere; }
+.rr-hub p[data-site-copy] { white-space: pre-line; }
 .rr-hub :where(section[id], article[id]) { scroll-margin-top: 132px; }
 .rr-workbench { width: min(1180px, 100%); margin-inline: auto; }
 .rr-eyebrow { color: #adacac; font: 500 12px/1.5 var(--rr-mono); letter-spacing: .08em; text-transform: uppercase; }

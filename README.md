@@ -82,6 +82,12 @@ El panel pide la serie, el número de capítulo, su nombre y el archivo MP4. Cad
 
 Los MP4 quedan en Supabase Storage y su tamaño máximo depende de la [configuración del proyecto](https://supabase.com/docs/guides/storage/uploads/file-limits). Los visitantes ven el nuevo capítulo al recargar la página.
 
+## Textos del sitio
+
+Aplica una vez [la migración del editor](backend/supabase/migrations/20261208234743_create_site_copy.sql) en el mismo proyecto de Supabase que usa el panel de capítulos. El editor usa la cuenta de administración existente y los campos iniciales definidos en `frontend/src/features/site-copy/fields.js`.
+
+En `/admin/`, inicia sesión, abre **Textos del sitio** y selecciona **Publicar textos** después de editar. La portada muestra el contenido publicado al recargar. Si todavía no hay una versión guardada de un campo, la portada muestra su texto original.
+
 ## Clasificación de Bloody Bottles
 
 Ejecuta [el SQL de la clasificación](backend/supabase/setup/bloody-bottles.sql) en el SQL Editor del proyecto de Supabase que usa `episodes` en `frontend/src/config.js`. El jugador elige un alias antes de empezar y la ronda se guarda automáticamente al romper la última botella. El servidor calcula el tiempo entre el primer y el último clic y el sitio muestra los diez mejores tiempos, uno por alias.

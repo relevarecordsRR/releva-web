@@ -1,8 +1,10 @@
 import { readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { publicRoot, templateRoot } from './site-paths.mjs';
+import { siteCopyFields } from '../frontend/src/features/site-copy/fields.js';
 
 const introVideoSrc = 'assets/videos/intro-psp.mp4';
+const textEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 
 function renderTemplate(file, ancestors = []) {
   if (ancestors.includes(file)) {
@@ -17,5 +19,11 @@ function renderTemplate(file, ancestors = []) {
 
 export function renderPage() {
   const introVideo = statSync(path.join(publicRoot, introVideoSrc), { throwIfNoEntry: false });
-  return renderTemplate('index.html').replace('{{introVideoSrc}}', introVideo?.isFile() ? introVideoSrc : '');
+  return renderTemplate('index.html')
+    .replace('{{introVideoSrc}}', introVideo?.isFile() ? introVideoSrc : '')
+    .replace(/\{\{copy:(\w+)\}\}/g, (_, key) => {
+      const field = siteCopyFields.get(key);
+      if (!field) throw new Error(`Texto editorial desconocido: ${key}`);
+      return field.defaultValue.replace(/[&<>]/g, (character) => textEntities[character]);
+    });
 }

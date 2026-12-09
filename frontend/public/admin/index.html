@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Publicar capítulo · Releva Records</title>
+  <title>Panel de administración · Releva Records</title>
   <link rel="stylesheet" href="../assets/css/episode-admin.css">
-  <script type="module" src="../assets/js/features/episodes/ui/admin.js"></script>
+  <script type="module" src="../assets/js/admin.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -14,7 +14,7 @@
     <button id="signOut" type="button" hidden>Cerrar sesión</button>
   </header>
   <main>
-    <h1>Publicar capítulo</h1>
+    <h1>Panel de administración</h1>
     <p id="panelStatus" role="status">Abriendo panel…</p>
     <form id="signIn" method="post" hidden>
       <label>Correo
@@ -25,24 +25,40 @@
       </label>
       <button type="submit">Iniciar sesión</button>
     </form>
-    <form id="episodeForm" method="post" hidden>
-      <label>Serie
-        <input name="series" type="text" maxlength="120" required>
-      </label>
-      <div class="chapter-fields">
-        <label>Número
-          <input name="number" type="number" min="1" max="9999" step="1" required>
+    <nav id="adminNavigation" class="admin-navigation" aria-label="Secciones del panel" hidden>
+      <button type="button" data-admin-view="episodes" aria-pressed="true" aria-controls="episodesPanel">Capítulos</button>
+      <button type="button" data-admin-view="site-copy" aria-pressed="false" aria-controls="siteCopyPanel">Textos del sitio</button>
+    </nav>
+    <section id="episodesPanel" data-admin-section="episodes" aria-labelledby="episodesHeading" hidden>
+      <h2 id="episodesHeading">Publicar capítulo</h2>
+      <form id="episodeForm" method="post">
+        <label>Serie
+          <input name="series" type="text" maxlength="120" required>
         </label>
-        <label>Nombre del capítulo
-          <input name="title" type="text" maxlength="160" required>
+        <div class="chapter-fields">
+          <label>Número
+            <input name="number" type="number" min="1" max="9999" step="1" required>
+          </label>
+          <label>Nombre del capítulo
+            <input name="title" type="text" maxlength="160" required>
+          </label>
+        </div>
+        <label>Video MP4
+          <input name="video" type="file" accept=".mp4,video/mp4" required>
         </label>
-      </div>
-      <label>Video MP4
-        <input name="video" type="file" accept=".mp4,video/mp4" required>
-      </label>
-      <progress id="uploadProgress" aria-label="Progreso de subida" max="100" value="0" hidden></progress>
-      <button type="submit">Subir y publicar</button>
-    </form>
+        <progress id="uploadProgress" aria-label="Progreso de subida" max="100" value="0" hidden></progress>
+        <button type="submit">Subir y publicar</button>
+      </form>
+    </section>
+    <section id="siteCopyPanel" data-admin-section="site-copy" aria-labelledby="siteCopyHeading" hidden>
+      <h2 id="siteCopyHeading">Textos del sitio</h2>
+      <p id="siteCopyStatus" class="copy-status" role="status"></p>
+      <button id="reloadSiteCopy" type="button" hidden>Volver a cargar</button>
+      <form id="siteCopyForm" method="post" hidden>
+        <div id="siteCopyFields" class="copy-fields"></div>
+        <button type="submit">Publicar textos</button>
+      </form>
+    </section>
   </main>
 </body>
 </html>
